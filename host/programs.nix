@@ -1,8 +1,12 @@
-{ pkgs, inputs, ... }:
+{ pkgs, ... }:
 
 with pkgs;
 
 {
+  imports = [
+  ../modules/programs/obs.nix
+
+  ];
   programs = {
     # System-wide program integration. User-facing configuration lives under
     # home/ and modules/programs/.
@@ -45,17 +49,5 @@ with pkgs;
     # OBS is enabled system-wide because the virtual camera needs kernel and
     # system integration; remove this block if recording/camera support is not
     # needed.
-    obs-studio = {
-      enable = true;
-      enableVirtualCamera = true;
-      plugins = with pkgs.obs-studio-plugins; [
-        input-overlay
-        wlrobs
-        waveform
-        droidcam-obs
-        obs-backgroundremoval
-        obs-composite-blur
-      ];
-    };
   };
 }

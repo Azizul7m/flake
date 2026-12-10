@@ -26,8 +26,11 @@
   };
 
   catppuccin = {
-    autoEnable = true;
+    autoEnable= true;
+    enable = true;
     flavor = "mocha";
+    # Keep the explicitly selected Papirus-Dark icon package in gtk.nix.
+    gtk.icon.enable = false;
   };
 
   #  gtk = { enable = true; };

@@ -200,8 +200,14 @@ with pkgs;
               scale = 1;
             }
             {
+              output = "HDMI-A-2";
+              mode = "1920x1080";
+              position = "auto";
+              scale = 1;
+            }
+            {
               output = "";
-              mode = "preferred";
+              mode = "1920x1080";
               position = "auto";
               scale = 1;
             }

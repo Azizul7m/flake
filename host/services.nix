@@ -11,6 +11,11 @@
     freerdp    # FreeRDP is a free implementation of the Remote Desktop Protocol (RDP)
   ];
   services = {
+    # auto login
+    getty = {
+      autologinUser = "${user}";
+      autologinOnce = true;
+    };
     # Desktop integration services. GVFS/UDisks are used by Nautilus for
     # removable drives and trash; disabling them changes file-manager behavior.
     dbus.enable = true; # inter-process communication (IPC)

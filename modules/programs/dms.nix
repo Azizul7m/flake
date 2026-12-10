@@ -28,10 +28,10 @@
     };
   };
 
-  services.displayManager.dms-greeter = {
-    enable = true;
-    compositor.name = "hyprland";
-  };
+  # services.displayManager.dms-greeter = {
+  #   enable = true;
+  #   compositor.name = "hyprland";
+  # };
 
   # These options enable U2F/fingerprint authentication for selected PAM
   # services. Remove or adjust them if the machine has no compatible device.

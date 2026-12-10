@@ -2,7 +2,7 @@
   config,
   pkgs,
   inputs,
-  lib,
+  user,
   ...
 }:
 {
@@ -77,6 +77,17 @@
         };
       };
     };
+  };
+
+  fileSystems."/home/${user}/store_drive" = {
+    device = "/dev/disk/by-label/STORE_DRIVE";
+    fsType = "vfat";
+    # VFAT has no Unix ownership metadata; assign mounted files to the user.
+    options = [
+      "uid=${toString config.users.users.${user}.uid}"
+      "gid=${toString config.users.groups.users.gid}"
+      "umask=0022"
+    ];
   };
 
   # Some selected applications are unfree. Remove this only after removing

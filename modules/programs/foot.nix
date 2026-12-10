@@ -21,10 +21,10 @@
         toggle-url-visible = "t";
       };
       main = {
-        font = "Iosevka Nerd Font:size=9";
-        font-bold = "Iosevka Nerd Font:weight=bold:size=9";
-        font-italic = "Iosevka Nerd Font:style=italic:size=9";
-        font-bold-italic = "Iosevka Nerd Font:weight=bold:style=italic:size=9";
+        font = "Iosevka Nerd Font:size=12";
+        font-bold = "Iosevka Nerd Font:weight=bold:size=12";
+        font-italic = "Iosevka Nerd Font:style=italic:size=12";
+        font-bold-italic = "Iosevka Nerd Font:weight=bold:style=italic:size=12";
         selection-target = "clipboard";
         workers = 4;
         login-shell = "yes";

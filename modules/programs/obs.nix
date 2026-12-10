@@ -3,6 +3,7 @@
 # fly-scoreboard = {};
 # in
 {
+  programs = { 
     obs-studio = {
       enable = true;
       enableVirtualCamera = true;
@@ -23,4 +24,5 @@
       # ]
       ;
     };
+  };
 }

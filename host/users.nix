@@ -8,6 +8,7 @@
   # The account name and home directory are derived from flake.nix.
   users.users.${user} = {
     isNormalUser = true;
+    uid = 1000;
     description = "${fullName}";
     # Add a group only when the matching service is enabled and the user needs
     # direct access to it. Avoid adding users to privileged groups casually.
