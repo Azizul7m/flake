@@ -1,0 +1,119 @@
+prefer-no-csd
+screenshot-path "~/Pictures/Screenshots/%Y-%m-%d_%H-%M-%S.png"
+
+input {
+    focus-follows-mouse max-scroll-amount="0%"
+}
+
+layout {
+    gaps 5
+    focus-ring { off; }
+    border { off; }
+    center-focused-column "never"
+    preset-column-widths {
+        proportion 0.5
+        proportion 0.66667
+        proportion 1.0
+    }
+}
+
+spawn-at-startup "dms" "run" "--session"
+spawn-at-startup "fcitx5" "-d"
+spawn-at-startup "openbangla-gui" "--tray" "--dark"
+spawn-at-startup "sh" "-c" "wl-paste --type text --watch cliphist store"
+spawn-at-startup "sh" "-c" "wl-paste --type image --watch cliphist store"
+
+binds {
+    Mod+Return { spawn "footclient" "-w" "960x500"; }
+    Mod+Ctrl+Return { spawn "kitty"; }
+    Mod+B { spawn "zen"; }
+    Mod+Shift+B { spawn "google-chrome-stable"; }
+    Mod+E { spawn "nautilus"; }
+    Mod+Shift+E { spawn "pcmanfm"; }
+    Mod+I { spawn-sh "pkill bemenu || bemenu-run -cnwsl 30 -W .45 -p Run"; }
+    Mod+P { spawn-sh "pkill wofi || wofi --show drun -I"; }
+    Mod+Semicolon { spawn "fcitx5-remote" "-t"; }
+
+    Mod+Q { close-window; }
+    Mod+Ctrl+Q { quit; }
+    Mod+Shift+O { toggle-overview; }
+    Mod+Shift+M { maximize-column; }
+    Mod+M { toggle-window-floating; }
+    Mod+Tab { focus-window-down; }
+    Mod+Left { focus-column-left; }
+    Mod+Right { focus-column-right; }
+    Mod+Up { focus-window-up; }
+    Mod+Down { focus-window-down; }
+    Mod+H { focus-column-left; }
+    Mod+L { focus-column-right; }
+    Mod+J { focus-window-down; }
+    Mod+K { focus-window-up; }
+    Mod+Ctrl+H { move-column-left; }
+    Mod+Ctrl+L { move-column-right; }
+    Mod+Ctrl+K { move-window-up; }
+    Mod+Ctrl+J { move-window-down; }
+
+    Mod+Shift+H { set-column-width "-5%"; }
+    Mod+Shift+L { set-column-width "+5%"; }
+    Mod+Shift+K { set-window-height "-5%"; }
+    Mod+Shift+J { set-window-height "+5%"; }
+    Mod+Shift+Left { set-column-width "-5%"; }
+    Mod+Shift+Right { set-column-width "+5%"; }
+    Mod+Shift+Up { set-window-height "-5%"; }
+    Mod+Shift+Down { set-window-height "+5%"; }
+
+    Mod+Space { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
+    Mod+V { spawn "dms" "ipc" "call" "clipboard" "toggle"; }
+    Mod+T { spawn "dms" "ipc" "mux" "toggle"; }
+    Mod+N { spawn "dms" "ipc" "call" "notifications" "toggle"; }
+    Mod+Ctrl+N { spawn "dms" "ipc" "call" "wallpaper" "next"; }
+    Mod+Ctrl+Shift+N { spawn "dms" "ipc" "call" "wallpaper" "previous"; }
+    Mod+Y { spawn "dms" "ipc" "call" "dankdash" "wallpaper"; }
+    Mod+Alt+L { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
+    Alt+F4 { spawn "dms" "ipc" "call" "lock" "lock"; }
+    Alt+Tab { spawn "dms" "ipc" "spotlight" "toggleQuery" "!"; }
+    Print { spawn-sh "grim -g \"$(slurp)\" - | wl-copy"; }
+
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "increment" "5"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "decrement" "5"; }
+    XF86AudioMute allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "mute"; }
+    XF86AudioPlay allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "playPause"; }
+    XF86AudioNext allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "next"; }
+    XF86AudioPrev allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "previous"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "increment" "5"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "decrement" "5"; }
+
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+    Mod+0 { focus-workspace 10; }
+    Mod+Shift+1 { move-column-to-workspace 1; }
+    Mod+Shift+2 { move-column-to-workspace 2; }
+    Mod+Shift+3 { move-column-to-workspace 3; }
+    Mod+Shift+4 { move-column-to-workspace 4; }
+    Mod+Shift+5 { move-column-to-workspace 5; }
+    Mod+Shift+6 { move-column-to-workspace 6; }
+    Mod+Shift+7 { move-column-to-workspace 7; }
+    Mod+Shift+8 { move-column-to-workspace 8; }
+    Mod+Shift+9 { move-column-to-workspace 9; }
+    Mod+Shift+0 { move-column-to-workspace 10; }
+}
+
+window-rule {
+    match app-id="^(blueman-manager|org.gnome.Nautilus|nomacs|mpv)$"
+    open-floating true
+}
+window-rule {
+    match app-id="^(foot|footclient|Alacritty|kitty)$"
+    open-floating true
+}
+window-rule {
+    match app-id="^(org.quickshell)$"
+    open-floating true
+}

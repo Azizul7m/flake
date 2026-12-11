@@ -194,15 +194,9 @@ with pkgs;
               scale = 1;
             }
             {
-              output = "DP-1";
-              mode = "1366x768";
-              position = "0x-768";
-              scale = 1;
-            }
-            {
               output = "HDMI-A-2";
               mode = "1920x1080";
-              position = "auto";
+              position = "0x0";
               scale = 1;
             }
             {

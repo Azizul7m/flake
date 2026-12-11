@@ -20,7 +20,10 @@
       "libvirtd"
       "qemu-libvirtd"
       "syncthing"
+      "lxc-user"
     ];
+    subUidRanges = [ { startUid = 100000; count = 65536; } ];
+    subGidRanges = [ { startGid = 100000; count = 65536; } ];
     shell = pkgs.fish; # Default shell
   };
 }

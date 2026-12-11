@@ -66,6 +66,8 @@
   };
   # PipeWire is enabled in services.nix; keep legacy PulseAudio disabled.
   services.pulseaudio.enable = false;
+  # DMS Greeter requires Niri to be enabled as a system compositor.
+  programs.niri.enable = true;
   #NOTE: other settings
   hardware = {
     bluetooth = {
@@ -81,7 +83,7 @@
 
   fileSystems."/home/${user}/store_drive" = {
     device = "/dev/disk/by-label/STORE_DRIVE";
-    fsType = "vfat";
+    fsType = "ntfs";
     # VFAT has no Unix ownership metadata; assign mounted files to the user.
     options = [
       "uid=${toString config.users.users.${user}.uid}"

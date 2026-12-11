@@ -28,10 +28,17 @@
     };
   };
 
-  # services.displayManager.dms-greeter = {
-  #   enable = true;
-  #   compositor.name = "hyprland";
-  # };
+  services.displayManager.dms-greeter = {
+    enable = true;
+    compositor = {
+      name = "niri";
+      customConfig = ''include "/etc/dms-greeter/niri.kdl"'';
+   };
+  };
+
+  # Put the greeter compositor config in /etc so it is installed on every
+  # system activation and the include target cannot be missing.
+  environment.etc."dms-greeter/niri.kdl".source = ./niri/greeter.kdl;
 
   # These options enable U2F/fingerprint authentication for selected PAM
   # services. Remove or adjust them if the machine has no compatible device.
@@ -51,6 +58,10 @@
       };
     };
   };
+
+  # Pick Niri as the greeter's initial session. Hyprland remains available in
+  # the session selector because it is enabled system-wide.
+  services.displayManager.defaultSession = "niri";
 
   environment.systemPackages = [
     inputs.dms.packages.${pkgs.stdenv.hostPlatform.system}.default

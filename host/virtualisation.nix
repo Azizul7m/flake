@@ -38,8 +38,6 @@
       autoPrune.enable = true;
       extraPackages = with pkgs; [ criu ];
       daemon.settings = {
-        # This path must be on a mounted filesystem before Docker starts.
-        data-root = "/home/${user}/store_drive/.sys/docker";
         log-driver = "json-file";
         log-opts = {
           "max-size" = "100m";
@@ -47,12 +45,20 @@
         };
       };
     };
+    # lxc = {
+    #   enable = true;
+    #   unprivilegedContainers = true;
+    #   defaultConfig = ''
+    #     lxc.net.0.type = veth
+    #     lxc.net.0.link = lxcbr0
+    #     lxc.net.0.flags = up
+    #     lxc.idmap = u 0 100000 65536
+    #     lxc.idmap = g 0 100000 65536
+    #   '';
+    #   usernetConfig = "${user} veth lxcbr0 10";
+    # };
     spiceUSBRedirection.enable = true;
   };
-  # Prevent Docker from starting before the external storage path is ready.
-  systemd.services.docker.serviceConfig.RequiresMountsFor = [
-    "/home/${user}/store_drive/.sys/docker-storage"
-  ];
   # environment.variables = { VAGRANT_DEFAULT_PROVIDER = "libvirt"; };
   boot.kernel.sysctl = {
     "net.ipv4.conf.all.forwarding" = true;

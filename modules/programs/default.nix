@@ -8,6 +8,7 @@
     ./foot.nix
     ./hypr/hyprland.nix
     ./kitty.nix
+    ./niri.nix
     ./tmux.nix
     ./wofi.nix
     ./zoxide.nix
